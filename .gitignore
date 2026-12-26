@@ -1,1 +1,5 @@
 deploy-config.json
+local-proxy/localhost.key
+local-proxy/localhost.crt
+local-proxy/localhost.pfx
+local-proxy/*.pem
