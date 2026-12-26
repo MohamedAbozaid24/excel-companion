@@ -4,7 +4,7 @@
 var PROVIDERS = {
   local: {
     label: "Local server (Brilliance)",
-    baseUrl: "http://127.0.0.1:8000/v1",
+    baseUrl: "https://localhost:8443/v1",
     defaultModel: "qwen4-35b-a3b-uncensored",
     style: "openai"
   },
