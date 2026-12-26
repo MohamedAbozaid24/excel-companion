@@ -9,9 +9,9 @@
   <DefaultLocale>en-US</DefaultLocale>
   <DisplayName DefaultValue="Excel Companion"/>
   <Description DefaultValue="AI chat companion for Excel: clean data, write formulas, build charts and more."/>
-  <IconUrl DefaultValue="__BASE_URL__/assets/icon-32.png"/>
-  <HighResolutionIconUrl DefaultValue="__BASE_URL__/assets/icon-64.png"/>
-  <SupportUrl DefaultValue="__BASE_URL__/README.md"/>
+  <IconUrl DefaultValue="https://mohamedabozaid24.github.io/excel-companion/assets/icon-32.png"/>
+  <HighResolutionIconUrl DefaultValue="https://mohamedabozaid24.github.io/excel-companion/assets/icon-64.png"/>
+  <SupportUrl DefaultValue="https://mohamedabozaid24.github.io/excel-companion/README.md"/>
   <AppDomains>
     <AppDomain>https://api.anthropic.com</AppDomain>
     <AppDomain>https://api.openai.com</AppDomain>
@@ -25,7 +25,7 @@
     </Sets>
   </Requirements>
   <DefaultSettings>
-    <SourceLocation DefaultValue="__BASE_URL__/taskpane/index.html"/>
+    <SourceLocation DefaultValue="https://mohamedabozaid24.github.io/excel-companion/taskpane/index.html"/>
   </DefaultSettings>
   <Permissions>ReadWriteDocument</Permissions>
   <VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
@@ -71,14 +71,14 @@
     </Hosts>
     <Resources>
       <bt:Images>
-        <bt:Image id="Icon.16x16" DefaultValue="__BASE_URL__/assets/icon-16.png"/>
-        <bt:Image id="Icon.32x32" DefaultValue="__BASE_URL__/assets/icon-32.png"/>
-        <bt:Image id="Icon.80x80" DefaultValue="__BASE_URL__/assets/icon-80.png"/>
+        <bt:Image id="Icon.16x16" DefaultValue="https://mohamedabozaid24.github.io/excel-companion/assets/icon-16.png"/>
+        <bt:Image id="Icon.32x32" DefaultValue="https://mohamedabozaid24.github.io/excel-companion/assets/icon-32.png"/>
+        <bt:Image id="Icon.80x80" DefaultValue="https://mohamedabozaid24.github.io/excel-companion/assets/icon-80.png"/>
       </bt:Images>
       <bt:Urls>
         <bt:Url id="GetStarted.LearnMoreUrl" DefaultValue="https://go.microsoft.com/fwlink/?LinkId=276812"/>
-        <bt:Url id="Commands.Url" DefaultValue="__BASE_URL__/commands.html"/>
-        <bt:Url id="Taskpane.Url" DefaultValue="__BASE_URL__/taskpane/index.html"/>
+        <bt:Url id="Commands.Url" DefaultValue="https://mohamedabozaid24.github.io/excel-companion/commands.html"/>
+        <bt:Url id="Taskpane.Url" DefaultValue="https://mohamedabozaid24.github.io/excel-companion/taskpane/index.html"/>
       </bt:Urls>
       <bt:ShortStrings>
         <bt:String id="GetStarted.Title" DefaultValue="Excel Companion is ready!"/>
