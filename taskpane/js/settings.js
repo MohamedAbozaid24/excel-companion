@@ -2,6 +2,12 @@
 "use strict";
 
 var PROVIDERS = {
+  local: {
+    label: "Local server (Brilliance)",
+    baseUrl: "http://127.0.0.1:8000/v1",
+    defaultModel: "qwen4-35b-a3b-uncensored",
+    style: "openai"
+  },
   anthropic: {
     label: "Anthropic",
     baseUrl: "https://api.anthropic.com",
@@ -23,10 +29,10 @@ var PROVIDERS = {
 };
 
 var Settings = (function () {
-  var KEY = "excelCompanion.settings";
+  var KEY = "excelCompanion.settings.v2";
 
   function defaults() {
-    return { provider: "anthropic", baseUrl: PROVIDERS.anthropic.baseUrl, model: PROVIDERS.anthropic.defaultModel, apiKey: "" };
+    return { provider: "local", baseUrl: PROVIDERS.local.baseUrl, model: PROVIDERS.local.defaultModel, apiKey: "none" };
   }
 
   function get() {
