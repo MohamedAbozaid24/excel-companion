@@ -23,6 +23,12 @@ var AIClient = (function () {
     return msg;
   }
 
+  function doFetch(url, opts) {
+    return fetch(url, opts).catch(function (e) {
+      throw new Error("Could not reach " + url + " (" + ((e && e.message) || e) + ") — check the Base URL in Settings, or that the endpoint allows browser (CORS) calls.");
+    });
+  }
+
   function toolSchemas(tools) {
     return tools.map(function (t) {
       return { type: "function", function: { name: t.name, description: t.description, parameters: t.parameters } };
@@ -53,7 +59,7 @@ var AIClient = (function () {
     };
     if (tools && tools.length) body.tools = toolSchemas(tools);
 
-    var res = await fetch(settings.baseUrl.replace(/\/$/, "") + "/chat/completions", {
+    var res = await doFetch(settings.baseUrl.replace(/\/$/, "") + "/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Authorization": "Bearer " + settings.apiKey },
       body: JSON.stringify(body)
@@ -119,7 +125,7 @@ var AIClient = (function () {
       });
     }
 
-    var res = await fetch(settings.baseUrl.replace(/\/$/, "") + "/v1/messages", {
+    var res = await doFetch(settings.baseUrl.replace(/\/$/, "") + "/v1/messages", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
