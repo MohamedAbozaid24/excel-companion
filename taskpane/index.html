@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Excel Companion</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <img src="../assets/icon-32.png" alt="" width="20" height="20"/>
+      <span>Excel Companion</span>
+    </div>
+    <div class="spacer"></div>
+    <span id="hostStatus" class="status" title="Connection status"></span>
+    <button id="settingsBtn" class="icon-btn" title="Settings" aria-label="Settings">&#9881;</button>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <main id="chat">
+    <div class="msg assistant">
+      <div class="bubble">
+        Hi! I'm your Excel companion. Tell me what you want to do &mdash;
+        clean data, write formulas, build charts, export files&hellip; and I'll handle it.
+        <br/><br/>
+        Try: <em>&ldquo;trim all the text in column A and remove duplicate rows&rdquo;</em>
+      </div>
+    </div>
+  </main>
+
+  <footer id="composer">
+    <textarea id="input" rows="1" placeholder="Describe what you want to do&hellip;"></textarea>
+    <button id="sendBtn" title="Send">&#10148;</button>
+  </footer>
+
+  <!-- Settings modal -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <label>Provider
+        <select id="providerSel">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+          <option value="custom">Custom / local (OpenAI-compatible)</option>
+        </select>
+      </label>
+      <label>Base URL
+        <input id="baseUrl" type="text" placeholder="https://api.anthropic.com"/>
+      </label>
+      <label>Model
+        <input id="model" type="text" placeholder="claude-sonnet-4-5"/>
+      </label>
+      <label>API key
+        <input id="apiKey" type="password" placeholder="sk-..."/>
+      </label>
+      <div class="modal-actions">
+        <button id="settingsCancel">Cancel</button>
+        <button id="settingsSave" class="primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/settings.js"></script>
+  <script src="js/ai-client.js"></script>
+  <script src="js/context.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/tools-extras.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

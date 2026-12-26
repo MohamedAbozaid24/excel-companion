@@ -1,0 +1,115 @@
+:root {
+  --bg: #f5f7f9;
+  --panel: #ffffff;
+  --ink: #1c2733;
+  --muted: #6b7a89;
+  --accent: #1a6fb0;
+  --accent-2: #0e6e82;
+  --user-bubble: #1a6fb0;
+  --assistant-bubble: #ffffff;
+  --border: #dde4ea;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0; padding: 0; height: 100%;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--bg); color: var(--ink);
+}
+
+body { display: flex; flex-direction: column; }
+
+#topbar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  color: #fff; flex: 0 0 auto;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.spacer { flex: 1; }
+.status { font-size: 11px; opacity: .85; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.icon-btn {
+  background: rgba(255,255,255,.15); border: none; color: #fff;
+  width: 28px; height: 28px; border-radius: 6px; cursor: pointer; font-size: 15px;
+}
+.icon-btn:hover { background: rgba(255,255,255,.3); }
+
+.banner {
+  flex: 0 0 auto; padding: 8px 12px; font-size: 12.5px;
+  background: #fff6e0; border-bottom: 1px solid #f0dfa8; color: #7a5c00;
+}
+.banner.error { background: #fdecec; border-color: #f3c1c1; color: #9c2b2b; }
+.hidden { display: none !important; }
+
+#chat {
+  flex: 1 1 auto; overflow-y: auto; padding: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+
+.msg { display: flex; }
+.msg .bubble {
+  max-width: 92%; padding: 8px 11px; border-radius: 12px;
+  font-size: 13.5px; line-height: 1.45; word-wrap: break-word;
+  box-shadow: 0 1px 2px rgba(20,40,60,.08);
+}
+.msg.user { justify-content: flex-end; }
+.msg.user .bubble { background: var(--user-bubble); color: #fff; border-bottom-right-radius: 4px; }
+.msg.assistant .bubble { background: var(--assistant-bubble); border: 1px solid var(--border); border-bottom-left-radius: 4px; }
+
+.msg .bubble pre {
+  background: #eef2f5; border: 1px solid var(--border); border-radius: 6px;
+  padding: 6px 8px; overflow-x: auto; font-size: 12px; margin: 6px 0;
+}
+.msg .bubble code { background: #eef2f5; border-radius: 4px; padding: 1px 4px; font-size: 12px; }
+.msg .bubble pre code { background: none; padding: 0; }
+.msg.user .bubble code { background: rgba(255,255,255,.2); }
+
+.activity {
+  align-self: flex-start; max-width: 92%;
+  font-size: 11.5px; color: var(--muted);
+  padding: 2px 8px; border-left: 3px solid var(--border);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.activity.err { color: #9c2b2b; border-left-color: #e5a3a3; }
+
+.typing { align-self: flex-start; color: var(--muted); font-size: 12px; padding: 4px 8px; }
+.typing::after { content: "\2026"; animation: dots 1.2s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+#composer {
+  flex: 0 0 auto; display: flex; gap: 8px; align-items: flex-end;
+  padding: 10px; background: var(--panel); border-top: 1px solid var(--border);
+}
+#input {
+  flex: 1; resize: none; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font: inherit; font-size: 13.5px; max-height: 140px;
+  outline: none;
+}
+#input:focus { border-color: var(--accent); }
+#sendBtn {
+  background: var(--accent); color: #fff; border: none; border-radius: 8px;
+  width: 36px; height: 36px; cursor: pointer; font-size: 15px; flex: 0 0 auto;
+}
+#sendBtn:disabled { opacity: .5; cursor: default; }
+
+.modal {
+  position: fixed; inset: 0; background: rgba(15,25,35,.45);
+  display: flex; align-items: center; justify-content: center; z-index: 10;
+}
+.modal-card {
+  background: #fff; border-radius: 10px; padding: 16px 18px;
+  width: min(92%, 340px); box-shadow: 0 8px 30px rgba(0,0,0,.25);
+}
+.modal-card h2 { margin: 0 0 10px; font-size: 16px; }
+.modal-card label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+.modal-card input, .modal-card select {
+  display: block; width: 100%; margin-top: 3px; padding: 6px 8px;
+  border: 1px solid var(--border); border-radius: 6px; font: inherit; font-size: 13px; color: var(--ink);
+}
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.modal-actions button {
+  padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border);
+  background: #fff; cursor: pointer; font: inherit; font-size: 13px;
+}
+.modal-actions button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
